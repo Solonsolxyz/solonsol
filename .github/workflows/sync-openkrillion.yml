@@ -1,0 +1,40 @@
+name: Sync OpenKrillion
+
+on:
+  schedule:
+    - cron: "15,45 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-openkrillion
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Sync game from VulcanEon/openkrillion.com-service
+        run: bash scripts/sync-openkrillion.sh
+
+      - name: Commit and push if upstream changed
+        run: |
+          if [ -z "$(git status --porcelain -- games/openkrillion)" ]; then
+            echo "No upstream changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add games/openkrillion
+          git commit -m "Sync OpenKrillion from VulcanEon/openkrillion.com-service"
+          git push

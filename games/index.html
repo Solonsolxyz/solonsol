@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Games — solonsol.xyz</title>
-<meta name="description" content="Play free browser games on solonsol.xyz — 2048, PolyTrack, Tower Building, Unknown Game and more.">
+<meta name="description" content="Play free browser games on solonsol.xyz — 2048, PolyTrack, Tower Building, Unknown Game, OpenKrillion and more.">
 <link rel="icon" type="image/jpeg" href="../favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -164,7 +164,7 @@
 
   .game-grid{
     display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-columns:repeat(5,minmax(0,1fr));
     gap:20px;
   }
   .game-card{
@@ -269,13 +269,28 @@
   }
   .mini-unknown svg{width:100%;height:100%;overflow:visible;}
 
+  /* OpenKrillion preview */
+  .mini-openkrillion{
+    position:absolute;left:50%;top:50%;
+    width:104px;height:104px;
+    transform:translate(-50%,-50%);
+    image-rendering:pixelated;
+    filter:drop-shadow(0 0 18px rgba(77,227,255,0.45)) drop-shadow(0 12px 20px rgba(0,0,0,0.55));
+    animation:krillFloat 3.4s ease-in-out infinite;
+  }
+  @keyframes krillFloat{
+    0%,100%{transform:translate(-50%,-50%) translateY(0) rotate(-3deg);}
+    50%{transform:translate(-50%,-50%) translateY(-5px) rotate(3deg);}
+  }
+
   .card-body{
     padding:18px 18px 17px;
     display:flex;flex-direction:column;gap:10px;
     flex:1;
   }
   .card-head{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    display:flex;align-items:center;justify-content:space-between;gap:6px 8px;
+    flex-wrap:wrap;
   }
   .card-head h2{
     font-family:'Chakra Petch',sans-serif;font-weight:700;
@@ -365,7 +380,10 @@
     text-align:center;
   }
 
-  @media (max-width:1060px){
+  @media (max-width:1180px){
+    .game-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+  @media (max-width:860px){
     .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
   }
   @media (max-width:600px){
@@ -555,6 +573,21 @@
       </div>
     </a>
 
+    <a class="game-card" href="openkrillion/">
+      <div class="card-art" aria-hidden="true">
+        <span class="card-num">05</span>
+        <img class="mini-openkrillion" src="openkrillion/public/assets/krill.svg" alt="" width="104" height="104">
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h2>OpenKrillion</h2>
+          <span class="tag">Trivia</span>
+        </div>
+        <p>Seven prompts, 25 seconds each. Name rare answers, sink deeper, and chase the one-in-a-krillion pick.</p>
+        <div class="play-row"><span>Play</span><span class="arrow">→</span></div>
+      </div>
+    </a>
+
   </section>
 
   <footer class="footer">
@@ -579,7 +612,7 @@
   // ---- terminal lines ----
   const LINES = [
     "select_a_game()",
-    "4 games loaded // no wallet needed",
+    "5 games loaded // no wallet needed",
     "powered by solana on solana",
     "high_score awaits",
     "insert coin (there isn't one)"
