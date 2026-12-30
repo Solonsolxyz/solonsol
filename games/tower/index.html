@@ -13,7 +13,7 @@
       background: #000;
       overflow: hidden;
     }
-    iframe {
+    iframe.game-frame {
       display: block;
       width: 100vw;
       height: 100vh;
@@ -47,6 +47,36 @@
       background: #181818;
       transform: translateY(-1px);
     }
+
+    /* Side-wall ad slots (desktop landscape only) */
+    .tower-ad-slot {
+      display: none;
+      position: fixed;
+      top: 50%;
+      width: 300px;
+      height: 250px;
+      z-index: 50;
+      transform: translate(-50%, -50%);
+      overflow: hidden;
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    }
+    .tower-ad-slot iframe {
+      display: block;
+      width: 300px !important;
+      height: 250px !important;
+      border: 0;
+    }
+    body.side-ads-visible .tower-ad-slot {
+      display: block;
+    }
+    .tower-ad-left {
+      left: calc(var(--wall-width, 0px) / 2);
+    }
+    .tower-ad-right {
+      left: calc(100vw - var(--wall-width, 0px) / 2);
+    }
+
     @media (max-width: 520px) {
       .back-link { top: 10px; left: 10px; padding: 7px 10px; font-size: 10px; }
     }
@@ -54,6 +84,46 @@
 </head>
 <body>
   <a class="back-link" href="../">← games</a>
-  <iframe src="https://iamkun.github.io/tower_game/" title="Tower Building" allowfullscreen></iframe>
+  <iframe class="game-frame" src="https://iamkun.github.io/tower_game/" title="Tower Building" allowfullscreen></iframe>
+
+  <div class="tower-ad-slot tower-ad-left" aria-label="Advertisement">
+    <script>
+      atOptions = {
+        'key' : 'ac725f495da806472e101b7d6e6ccbd0',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/ac725f495da806472e101b7d6e6ccbd0"></script>
+  </div>
+
+  <div class="tower-ad-slot tower-ad-right" aria-label="Advertisement">
+    <script>
+      atOptions = {
+        'key' : 'ac725f495da806472e101b7d6e6ccbd0',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/ac725f495da806472e101b7d6e6ccbd0"></script>
+  </div>
+
+  <script>
+    (function () {
+      function layoutSideAds() {
+        const gameWidth = Math.min(window.innerWidth, window.innerHeight / 1.5);
+        const wallWidth = (window.innerWidth - gameWidth) / 2;
+        document.documentElement.style.setProperty('--wall-width', wallWidth + 'px');
+        document.body.classList.toggle('side-ads-visible', wallWidth >= 320);
+      }
+      layoutSideAds();
+      window.addEventListener('resize', layoutSideAds);
+      window.addEventListener('orientationchange', layoutSideAds);
+    })();
+  </script>
 </body>
 </html>
