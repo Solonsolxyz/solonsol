@@ -1,0 +1,35 @@
+name: Sync Unknown Game
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-unknown-game
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+
+      - name: Sync game from kevintngo/unknown-game
+        run: bash scripts/sync-unknown-game.sh
+
+      - name: Commit and push if upstream changed
+        run: |
+          if [ -z "$(git status --porcelain -- games/unknown-game)" ]; then
+            echo "No upstream changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add games/unknown-game
+          git commit -m "Sync Unknown Game from kevintngo/unknown-game"
+          git push

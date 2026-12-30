@@ -1,4 +1,4 @@
-@import url(fonts/clear-sans.css);
+@import url(clear-sans.css);
 html, body {
   margin: 0;
   padding: 0;
@@ -757,28 +757,174 @@ hr {
   .game-message .lower {
     margin-top: 30px !important; } }
 
-/* Layout wrapper to align game and ad side-by-side */
+/* ---- solonsol layout fixes ---- */
+html, body {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 64px 0 48px;
+}
+
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.heading,
+.above-game,
+.game-explanation,
+.container > p,
+.container > hr {
+  width: 100%;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Desktop: align header and text with the 500px game board (left column) */
+@media screen and (min-width: 901px) {
+  .heading,
+  .above-game,
+  .game-explanation,
+  .container > p,
+  .container > hr {
+    margin-left: calc(50% - 422px);
+    margin-right: 0;
+  }
+}
+
+.back-link {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(20, 241, 149, 0.4);
+  background: #111;
+  color: #EDEDED;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.back-link:hover {
+  border-color: #14F195;
+  background: #181818;
+  transform: translateY(-1px);
+}
+
+/* Game + ad layout */
 .game-and-ad-wrapper {
   display: flex;
   flex-direction: row;
   align-items: flex-start;
   justify-content: center;
-  gap: 20px; /* Space between the game grid and the ad banner */
+  gap: 24px;
   width: 100%;
+  margin-top: 40px;
 }
 
-/* Side ad container styling */
+.game-container {
+  flex: 0 0 auto;
+  margin-top: 0;
+}
+
 .side-ad-container {
-  min-width: 160px; /* Adjust according to your Adsterra native banner size */
-  max-width: 300px;
+  flex: 0 1 320px;
+  width: 320px;
+  min-width: 240px;
+  min-height: 270px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(119, 110, 101, 0.22);
+  border-radius: 8px;
+  background: rgba(187, 173, 160, 0.08);
+  box-sizing: border-box;
+}
+
+.side-ad-container .ad-label {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(119, 110, 101, 0.65);
+  align-self: flex-start;
+}
+
+.side-ad-container > div[id^="container-"] {
+  width: 100%;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
-/* Responsive adjustment for mobile screens */
-@media screen and (max-width: 768px) {
+.side-ad-container iframe {
+  max-width: 100% !important;
+}
+
+@media screen and (max-width: 900px) {
   .game-and-ad-wrapper {
-    flex-direction: column; /* Stacks the ad under the game grid on smaller screens */
+    flex-direction: column;
     align-items: center;
+    gap: 18px;
+  }
+
+  .side-ad-container {
+    flex: 0 1 auto;
+    width: 100%;
+    max-width: 320px;
+    min-width: 0;
+    min-height: 200px;
+  }
+}
+
+@media screen and (max-width: 520px) {
+  body {
+    margin: 14px 0 32px;
+    padding: 0;
+  }
+
+  .back-link {
+    position: static;
+    margin: 0 0 6px 16px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .heading,
+  .above-game,
+  .game-explanation,
+  .container > p,
+  .container > hr {
+    max-width: 280px;
+  }
+
+  .game-and-ad-wrapper {
+    margin-top: 17px;
+    gap: 14px;
+  }
+
+  .side-ad-container {
+    max-width: 280px;
+    min-height: 150px;
+    padding: 8px;
   }
 }
